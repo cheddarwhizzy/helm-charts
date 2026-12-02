@@ -128,7 +128,10 @@ spec:
   backup:
     barmanObjectStore:
       {{- toYaml .Values.cnpg.backup.barmanObjectStore | nindent 6 }}
+    {{- /* "none": a write-only backup key cannot delete, so barman's retention pruning would fail every run; the bucket's lifecycle expires objects instead. */}}
+    {{- if ne (toString .Values.cnpg.backup.retentionPolicy) "none" }}
     retentionPolicy: {{ .Values.cnpg.backup.retentionPolicy | default "7d" }}
+    {{- end }}
   {{- else if .Values.cnpg.backup.s3 }}
   {{- if .Values.cnpg.backup.s3.enabled }}
   backup:
@@ -164,7 +167,10 @@ spec:
       data:
         compression: gzip
         jobs: 2
+    {{- /* "none": a write-only backup key cannot delete, so barman's retention pruning would fail every run; the bucket's lifecycle expires objects instead. */}}
+    {{- if ne (toString .Values.cnpg.backup.retentionPolicy) "none" }}
     retentionPolicy: {{ .Values.cnpg.backup.retentionPolicy | default "7d" }}
+    {{- end }}
   {{- end }}
   {{- end }}
   {{- end }}

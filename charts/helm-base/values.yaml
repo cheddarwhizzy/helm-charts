@@ -1361,6 +1361,7 @@ cnpg:
     schedule: "0 */1 * * *"  # Hourly by default
     
     # Backup retention policy
+    # "none" omits it: a write-only backup key cannot delete, so pruning would fail; let the bucket lifecycle expire.
     retentionPolicy: "7d"
     
     # S3 backup configuration

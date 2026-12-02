@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   helm-base:
   - apiVersion: v1
+    appVersion: 0.1.59
+    created: "2026-12-02T01:58:04.620877854Z"
+    description: Base helm chart for DRY Kubernetes manifests
+    digest: 5589d37b18e8c17f0016c287e089340f75014c775fc384283c3ec84f968b235e
+    name: helm-base
+    urls:
+    - https://github.com/cheddarwhizzy/helm-charts/releases/download/0.1.59/helm-base-0.1.59.tgz
+    version: 0.1.59
+  - apiVersion: v1
     appVersion: 0.1.58
     created: "2026-11-09T22:33:24.047566926Z"
     description: Base helm chart for DRY Kubernetes manifests
@@ -340,4 +349,4 @@ entries:
     urls:
     - https://github.com/cheddarwhizzy/helm-charts/releases/download/0.1.46/helm-base-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-09T22:33:24.042564237Z"
+generated: "2026-12-02T01:58:04.617178136Z"

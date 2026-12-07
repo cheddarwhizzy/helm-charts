@@ -1580,6 +1580,11 @@ kafka:
         limits:
           cpu: "500m"
           memory: "512Mi"
+
+    # Strimzi EntityOperatorTemplate, rendered verbatim (optional), e.g.
+    # template:
+    #   pod:
+    #     priorityClassName: staging-low
   
   # Kafka topics to create
   topics: []

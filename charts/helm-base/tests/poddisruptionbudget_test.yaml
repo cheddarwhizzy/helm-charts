@@ -23,32 +23,6 @@ tests:
           path: spec.selector.matchLabels.app
           value: RELEASE-NAME-helm-base
 
-  - it: should select the pods of the deployment when the chart is aliased
-    templates:
-      - poddisruptionbudget.yaml
-      - deployment.yaml
-    release:
-      name: payload-cms
-    set:
-      fullnameOverride: payload-cms
-      nameOverride: app
-      kind: Deployment
-      containers:
-        - name: app
-          image: nginx:latest
-      podDisruptionBudget:
-        enabled: true
-        minAvailable: 1
-    asserts:
-      - equal:
-          path: spec.selector.matchLabels.app
-          value: payload-cms
-        template: poddisruptionbudget.yaml
-      - equal:
-          path: spec.selector.matchLabels.app
-          value: payload-cms
-        template: deployment.yaml
-
   - it: should not render PDB when disabled
     set:
       podDisruptionBudget:

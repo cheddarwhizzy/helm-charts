@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: pod disruption budget selects the deployment
+templates:
+  - poddisruptionbudget.yaml
+  - deployment.yaml
+tests:
+  - it: should select the pods of the deployment when the chart is aliased
+    set:
+      fullnameOverride: payload-cms
+      nameOverride: app
+      kind: Deployment
+      containers:
+        - name: app
+          image: nginx:latest
+      podDisruptionBudget:
+        enabled: true
+        minAvailable: 1
+    asserts:
+      - equal:
+          path: spec.selector.matchLabels.app
+          value: payload-cms
+        template: poddisruptionbudget.yaml
+      - equal:
+          path: spec.selector.matchLabels.app
+          value: payload-cms
+        template: deployment.yaml

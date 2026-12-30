@@ -21,7 +21,7 @@ tests:
           value: 1
       - equal:
           path: spec.selector.matchLabels.app
-          value: helm-base
+          value: RELEASE-NAME-helm-base
 
   - it: should not render PDB when disabled
     set:
